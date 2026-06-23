@@ -1,0 +1,6 @@
+allowBuilds:
+  # Prisma 安装时需要准备数据库引擎和 CLI 文件。
+  '@prisma/engines': true
+  prisma: true
+  # 当前项目不依赖该包的原生构建脚本，保持禁用以缩小供应链风险。
+  unrs-resolver: false
