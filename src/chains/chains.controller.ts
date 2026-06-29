@@ -17,4 +17,13 @@ export class ChainsController {
     // 注意：属性名是 chainsService（小写 c），与构造函数注入的名称一致
     return this.chainsService.polish(body.article);
   }
+
+  @Post('blog')
+  generateBlog(@Body() boby: { keyword: string; style: string }) {
+    return this.chainsService.generateBlog(boby.keyword, boby.style);
+  }
+  @Post('Router')
+  smartRouter(@Body() boby: { question: string }) {
+    return this.chainsService.smartRouter(boby.question);
+  }
 }

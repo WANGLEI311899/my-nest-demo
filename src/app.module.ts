@@ -9,15 +9,25 @@ import { PostModule } from './post/post.module';
 import { ModelsModule } from './models/models.module';
 import { PromptsModule } from './prompts/prompts.module';
 import { ChainsModule } from './chains/chains.module';
-import { AgentsController } from './agents/agents.controller';
 import { AgentsModule } from './agents/agents.module';
 import { MemoryModule } from './memory/memory.module';
 import { RagModule } from './rag/rag.module';
 import { FunctionCallingModule } from './function-calling/function-calling.module';
 
 @Module({
-  imports: [OrderModule, PrismaModule, PostModule, ModelsModule, PromptsModule, ChainsModule, AgentsModule, MemoryModule, RagModule, FunctionCallingModule],
-  controllers: [AppController, UserController, AgentsController],
+  imports: [
+    OrderModule,
+    PrismaModule,
+    PostModule,
+    ModelsModule,
+    PromptsModule,
+    ChainsModule,
+    AgentsModule,
+    MemoryModule,
+    RagModule,
+    FunctionCallingModule,
+  ],
+  controllers: [AppController, UserController],
   providers: [AppService, UserService],
 })
 export class AppModule {}
