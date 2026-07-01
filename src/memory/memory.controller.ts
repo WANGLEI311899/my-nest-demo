@@ -7,6 +7,7 @@ import {
   Delete,
   Res,
 } from '@nestjs/common';
+import type { Response } from 'express';
 import { MemoryService } from './memory.service';
 
 @Controller('memory')

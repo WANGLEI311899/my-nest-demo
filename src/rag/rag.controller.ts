@@ -1,15 +1,36 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Post } from '@nestjs/common';
 import { RagService } from './rag.service';
 @Controller('rag')
 export class RagController {
   constructor(private readonly ragService: RagService) {}
   @Post('load')
-  loadDocument(
+  async loadDocument(
     @Body()
     body: {
-      documents: { id: string; content: string; source: string };
+      documents: { id: string; content: string; source: string }[];
     },
   ) {
     return this.ragService.loadDocument(body.documents);
+  }
+
+  @Get('status')
+  getStatus() {
+    return this.ragService.getStatus();
+  }
+
+  // 纯向量查询
+  @Post('search')
+  search(@Body() body: { query: string; topK?: number }) {
+    return this.ragService.search(body.query, body.topK);
+  }
+  //  纯向量查询
+  @Post('query')
+  query(@Body() body: { question: string; topK?: number }) {
+    return this.ragService.query(body.question, body.topK);
+  }
+
+  @Delete('clear')
+  clearKnowledge() {
+    return this.ragService.clearKnowledge();
   }
 }

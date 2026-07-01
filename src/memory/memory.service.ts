@@ -9,6 +9,7 @@ import {
   SystemMessage,
   AIMessage,
 } from '@langchain/core/messages';
+import type { Response } from 'express';
 @Injectable()
 export class MemoryService {
   private llm = new ChatOllama({

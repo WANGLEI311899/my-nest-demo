@@ -13,6 +13,7 @@ import { AgentsModule } from './agents/agents.module';
 import { MemoryModule } from './memory/memory.module';
 import { RagModule } from './rag/rag.module';
 import { FunctionCallingModule } from './function-calling/function-calling.module';
+import { RagdbModule } from './ragdb/ragdb.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { FunctionCallingModule } from './function-calling/function-calling.modul
     MemoryModule,
     RagModule,
     FunctionCallingModule,
+    RagdbModule,
   ],
   controllers: [AppController, UserController],
   providers: [AppService, UserService],
